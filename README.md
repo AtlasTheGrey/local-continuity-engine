@@ -12,7 +12,8 @@ Design notes and atomic patterns for a local-first generative continuity engine.
 ## Key retrofits that solve real friction
 
 1. **FFmpeg zoompan native `:fps=24` frame-clock lock**  
-   Injects `:fps=24` directly inside the zoompan filter graph so output is exact integer frames with 0.0 ms drift. Camera motion tags map to deterministic trajectories. Critical for multi-stage pipelines that must stay in sync across hours of generation.
+   Injects `:fps=24` directly inside the zoompan filter graph so output is exact integer frames with 0.0 ms drift. Camera motion tags map to deterministic trajectories. Critical for multi-stage pipelines that must stay in sync across hours of generation.  
+   **Copy-paste example:** [examples/frame-clock-lock.md](examples/frame-clock-lock.md)
 
 2. **Dual-path ComfyUI asset retrieval**  
    Checks local filesystem path first; falls back to ComfyUI HTTP `/view` endpoint for lossless PNG bytes when Windows indexing locks the file. Removes a common source of failed renders on local installs.
@@ -25,11 +26,11 @@ Design notes and atomic patterns for a local-first generative continuity engine.
 
 ## Ecosystem role
 
-These patterns address concrete failure modes that appear when people try to run sustained generative video or audiobook pipelines entirely on local hardware. The notes are public so others hitting the same constraints (older GPUs, Windows file locking, clock drift) can adopt the fixes without starting from zero.
+These patterns address concrete failure modes that appear when people try to run sustained generative video or audiobook pipelines entirely on local hardware. The notes and the linked example are public so others hitting the same constraints (older GPUs, Windows file locking, clock drift) can adopt the fixes without starting from zero.
 
 ## Status
 
-Public MIT. Atomic design notes. Full pipeline code remains on the private workstation; the patterns above are the reusable parts.
+Public MIT. Atomic design notes plus one immediately reusable example. Full pipeline code remains on the private workstation; the patterns above are the reusable parts.
 
 ## License
 
